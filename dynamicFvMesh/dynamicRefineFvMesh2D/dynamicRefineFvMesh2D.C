@@ -302,18 +302,10 @@ Foam::dynamicRefineFvMesh2D::refine
             Info<< "Found " << returnReduce(masterFaces.size(), sumOp<label>())
                 << " split faces " << endl;
         }
-        //++++ADDED++++//
         HashTable<surfaceScalarField*> fluxes
         (
             lookupClass<surfaceScalarField>()
         );
-        //++++ADDED++++//
-	//-----REDACTED----//
-        /*HashTable<const surfaceScalarField*> fluxes
-        (
-            lookupClass<surfaceScalarField>()
-        );*/
-	//-----REDACTED----//
         forAllConstIter(HashTable<surfaceScalarField*>, fluxes, iter)
         {
             if (!correctFluxes_.found(iter.key()))
@@ -337,7 +329,6 @@ Foam::dynamicRefineFvMesh2D::refine
                 continue;
             }
 
-//           Pout << "Uname " << UName << endl;
             if (debug)
             {
                 Info<< "Mapping flux " << iter.key()
@@ -356,7 +347,6 @@ Foam::dynamicRefineFvMesh2D::refine
               & Sf()
             );
 
-  //       Pout << "made it 1" << phiU << endl;
 
             // Recalculate new internal faces.
             for (label faceI = 0; faceI < nInternalFaces(); faceI++)
@@ -374,7 +364,6 @@ Foam::dynamicRefineFvMesh2D::refine
                     phi[faceI] = phiU[faceI];
                 }
             }
-  //        Pout << "made it 2" << endl;
             // Recalculate new boundary faces.
 	    surfaceScalarField::Boundary& bphi = phi.boundaryFieldRef();
             forAll(bphi, patchI)
@@ -525,7 +514,6 @@ Foam::dynamicRefineFvMesh2D::unrefine
     // Update fields
     updateMesh(map);
  
-//    Pout << "made it " << "7.2" << endl; 
     // Move mesh
     /*
     pointField newPoints;
