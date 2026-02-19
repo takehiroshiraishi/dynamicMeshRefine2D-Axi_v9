@@ -1,0 +1,5 @@
+# OpenFOAM/wmake generated build artifacts
+**/Make/linux*/
+**/lnInclude/
+**/*.dep
+**/*.o
